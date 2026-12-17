@@ -1,5 +1,11 @@
 # Multi-Tenant ERP Core
 
+[![CI](https://github.com/kareemaladawy/erp/actions/workflows/ci.yml/badge.svg)](https://github.com/kareemaladawy/erp/actions/workflows/ci.yml)
+![PHP 8.4](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)
+![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![Redis 7](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)
+
 A multi-tenant ERP backend (REST API) for **Finance, Inventory and Procurement**. Many companies share one deployment, and each company only ever sees and changes its own data.
 
 Built with **PHP 8.4 · Laravel 13 · PostgreSQL 16 · Redis 7 · Laravel Sanctum · Pest · Docker (Sail) · GitHub Actions**.
