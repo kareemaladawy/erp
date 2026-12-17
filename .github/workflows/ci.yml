@@ -32,6 +32,11 @@ jobs:
           path: vendor
           key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
 
+      # Config uses Env::getOrFail, and composer's post-autoload-dump boots the app,
+      # so .env must exist before install.
+      - name: Prepare environment
+        run: cp .env.example .env
+
       - run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Security audit
@@ -91,12 +96,15 @@ jobs:
           path: vendor
           key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
 
+      # Config uses Env::getOrFail, and composer's post-autoload-dump boots the app,
+      # so .env must exist before install.
+      - name: Prepare environment
+        run: cp .env.example .env
+
       - run: composer install --no-interaction --prefer-dist --no-progress
 
-      - name: Prepare environment
-        run: |
-          cp .env.example .env
-          php artisan key:generate
+      - name: Generate app key
+        run: php artisan key:generate
 
       - name: Run migrations (verifies schema on PostgreSQL)
         run: php artisan migrate --force
@@ -117,12 +125,14 @@ jobs:
           extensions: pgsql, redis
           coverage: none
 
+      - name: Prepare environment
+        run: cp .env.example .env
+
       - name: Install production dependencies
         run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
 
       - name: Cache config, routes and events (fails on any missing env var)
         run: |
-          cp .env.example .env
           php artisan key:generate
           php artisan optimize
 
